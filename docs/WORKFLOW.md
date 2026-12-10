@@ -52,7 +52,7 @@ A pull request is ready to merge when:
 
 - [ ] The description names its open issues, with `Closes #N` or `Refs #N`, unless every commit, merges aside, is a `test` and no `Cargo.toml` or `Cargo.lock` changes.
 - [ ] `cargo xtask ci` passes locally.
-- [ ] Every behaviour has its scenario, and every fixed bug its regression test, as AGENTS.md, "Rules", asks.
+- [ ] Every behaviour has its scenario, and every fixed problem its test that fails without the fix, as AGENTS.md, "Rules", asks.
 - [ ] Every check of the CI and pull request workflows passes, and of the release workflow when the change alters how releases are made, including the tests on Linux, macOS and Windows and on the minimum supported Rust.
 - [ ] The description has no unticked checkbox.
 - [ ] The reviewer agent's verdict on the latest push is approve.
@@ -131,11 +131,12 @@ Every change starts as an issue, and is agreed there before any code is written:
 The one exception is a change whose commits, merges aside, are all `test` commits and that changes no `Cargo.toml` or `Cargo.lock`. It changes neither what compile-outcomes does nor how its code is organised or released, so it holds no decision of its own: what it checks was agreed already. A test that needs a new dependency or another version of one, even one used only by tests, is not that exception: choosing a crate is an `architecture` decision, which starts from its issue. The pull request workflow asks for an issue whenever a `Cargo.toml` or a `Cargo.lock` changes, renamed or removed ones included.
 
 - **A feature** says what is wanted and why, and what it must not break. It can be short; the details are worked out in the issue.
-- **A bug** says what happened, what was expected, and the smallest snippet or compilation that shows it.
+- **A bug** says which released version has it, what happened, what was expected, and the smallest snippet or compilation that shows it.
+- **A problem in code not yet released** is not a bug and gets no issue of its own: it was introduced by work of the release being built, and it is fixed within that release, as AGENTS.md, rule 3, says. Its fix names the issue under which the problem was introduced: run `git blame` on the lines at fault, read the pull request of the commit it shows, and take, of the issues that pull request names, the one whose work wrote those lines. When that issue is closed, it is reopened, with a comment naming the problem, before a pull request names it, so that the pull request workflow finds an open issue; the pull request that finishes the fix closes it again with `Closes #N`, as section 3, "Naming the issue", says.
 - **A change to the architecture, the process or the documentation** says what changes and why, and what else was considered.
 - **Labels:** each issue carries one label, which says what kind of decision it holds, so that decisions can be found again:
   - `feature`, something new a user meets;
-  - `bug`, something a user meets that is wrong;
+  - `bug`, something a user meets that is wrong in a released version;
   - `architecture`, how the code is organised or written, refactors and the choice of dependencies included, and the rules on code of docs/ARCHITECTURE.md and AGENTS.md;
   - `process`, CI, this workflow, releases, and the process rules and review checklist of AGENTS.md;
   - `docs`, the documentation a user reads, such as README.md.
