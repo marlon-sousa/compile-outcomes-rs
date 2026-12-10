@@ -111,6 +111,6 @@ Cheapest first:
 How a test is written:
 
 - **A test's name states the rule it checks**, as a sentence, such as `a_snippet_without_its_crate_and_without_errors_has_no_outcome`.
-- **A fixed problem gets a test that fails without the fix.** For a bug, a problem found in a released version, it is a regression test, with a Gherkin scenario tagged `@regression` when a user can meet the bug, as AGENTS.md, rule 3, says.
+- **A fixed problem gets a test that fails without the fix**, and a Gherkin scenario when a user can meet the problem. For a bug, a problem in a released version, the test is a regression test and the scenario is tagged `@regression`, as AGENTS.md, rule 3, says.
 - **A setup that three or more tests of one module start the same way** becomes a helper of those tests, named for what it makes.
 - **A rule checked on several inputs is one test over a table of cases**, each case's input and expectation side by side.
